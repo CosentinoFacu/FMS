@@ -10,8 +10,6 @@ enum Estado {
 Estado estadoActual = LED_OFF;
 Estado estadoSiguiente = LED_OFF;
 
-int contador;
-
 const int LED_PIN = 48;
 const int BUTTON_PIN = 21;
 // ------------------------------------------------------------
@@ -22,13 +20,12 @@ void setup()
 {
     Serial.begin(115200);
 
+    // Inicialización de hardware
     pinMode(LED_PIN,OUTPUT);
     pinMode(BUTTON_PIN,INPUT);
+
     digitalWrite(LED_PIN,0);
 
-    contador = 0;
-
-    // Inicialización de hardware
 }
 
 
@@ -49,7 +46,6 @@ void loop()
             break;
     }
 
-    contador = contador + 1;
 }
 
 
@@ -63,7 +59,6 @@ void led_off()
 
     if (digitalRead(BUTTON_PIN) == 0){        //Transicion
       estadoSiguiente = LED_ON;
-      contador = 0;
     }else{
       estadoSiguiente = LED_OFF;
     }
@@ -76,7 +71,6 @@ void led_on()
 
     if (digitalRead(BUTTON_PIN) == 0){        //Transicion
       estadoSiguiente = LED_OFF;
-      contador = 0;
     }else{
       estadoSiguiente = LED_ON;
     }
